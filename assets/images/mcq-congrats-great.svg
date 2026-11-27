@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#08365d"/>
+      <stop offset="1" stop-color="#087e9d"/>
+    </linearGradient>
+    <linearGradient id="medal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff4b8"/>
+      <stop offset=".5" stop-color="#f8c64e"/>
+      <stop offset="1" stop-color="#ed8b2e"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#a9f6ff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#a9f6ff" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 1.8s ease-in-out infinite alternate; }
+      .medal { animation: swing 2.8s ease-in-out infinite; transform-origin: 240px 82px; }
+      @keyframes twinkle { to { opacity: .3; transform: scale(.6); } }
+      @keyframes swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="480" height="260" rx="26" fill="url(#bg)"/>
+  <circle cx="240" cy="126" r="120" fill="url(#halo)"/>
+  <path d="m73 53 7 14 15 2-11 11 3 15-14-7-13 7 2-15-11-11 15-2Z" fill="#d7fbff" class="twinkle"/>
+  <path d="m405 82 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#91ecff" class="twinkle"/>
+  <path d="m387 202 4 8 9 1-7 7 2 9-8-5-8 5 2-9-7-7 9-1Z" fill="#fff1a4" class="twinkle"/>
+  <g class="medal">
+    <path d="m198 44 40 56-23 17-44-58z" fill="#ff7895"/>
+    <path d="m282 44-40 56 23 17 44-58z" fill="#f3a5ff"/>
+    <circle cx="240" cy="133" r="57" fill="#073858" opacity=".35"/>
+    <circle cx="240" cy="126" r="54" fill="url(#medal)" stroke="#fff1a4" stroke-width="4"/>
+    <circle cx="240" cy="126" r="43" fill="none" stroke="#fff8d5" stroke-opacity=".7" stroke-width="2"/>
+    <path d="m240 91 10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3Z" fill="#fff9df"/>
+  </g>
+  <g fill="#ff82bf">
+    <circle cx="124" cy="121" r="5"/><circle cx="351" cy="143" r="4"/>
+    <circle cx="151" cy="210" r="3"/><circle cx="326" cy="49" r="3"/>
+  </g>
+  <path d="M135 227h210" stroke="#75eaff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+</svg>

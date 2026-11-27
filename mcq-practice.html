@@ -14,6 +14,7 @@
       }
     </script>
     <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/mcq-practice.css" />
     <link rel="icon" type="image/png" href="assets/images/fosd-favicon.png" />
     <link rel="apple-touch-icon" href="assets/images/fosd-favicon.png" />
     <script
@@ -22,7 +23,7 @@
       src="//gc.zgo.at/count.js"
     ></script>
   </head>
-  <body>
+  <body class="mcq-practice-page">
     <div class="topbar">
       <div class="container">
         Fundamentals of Operating System Design · CEUC301 · Prashant Jadav
@@ -239,6 +240,18 @@
             <p class="mcq-note">
               The percentage is based on all questions in the exam.
             </p>
+            <div
+              class="mcq-score-celebration"
+              id="score-celebration"
+              role="status"
+              aria-live="polite"
+            >
+              <img id="score-celebration-image" alt="" />
+              <div>
+                <h3 id="score-celebration-heading"></h3>
+                <p id="score-celebration-message"></p>
+              </div>
+            </div>
             <div id="incorrect-review" class="mcq-hidden">
               <h3>Review incorrect answers</h3>
               <div class="mcq-review-list" id="incorrect-list"></div>

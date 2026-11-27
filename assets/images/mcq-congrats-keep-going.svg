@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#44235c"/>
+      <stop offset="1" stop-color="#a44762"/>
+    </linearGradient>
+    <linearGradient id="rocket" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff3c4"/>
+      <stop offset="1" stop-color="#ffad70"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffc38d" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#ffc38d" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .rocket { animation: launch 2.8s ease-in-out infinite; }
+      .flame { transform-box: fill-box; transform-origin: center top; animation: flame .32s ease-in-out infinite alternate; }
+      .star { transform-box: fill-box; transform-origin: center; animation: twinkle 1.7s ease-in-out infinite alternate; }
+      @keyframes launch { 0%, 100% { transform: translate(0, 3px) rotate(0); } 50% { transform: translate(7px, -7px) rotate(4deg); } }
+      @keyframes flame { to { transform: scaleY(.65); opacity: .7; } }
+      @keyframes twinkle { to { opacity: .25; transform: scale(.65); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="480" height="260" rx="26" fill="url(#bg)"/>
+  <circle cx="239" cy="126" r="121" fill="url(#glow)"/>
+  <g fill="#ffe5aa">
+    <path d="m88 58 6 12 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z" class="star"/>
+    <path d="m394 54 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" class="star"/>
+    <path d="m382 190 4 8 9 1-7 7 2 9-8-5-8 5 2-9-7-7 9-1Z" class="star"/>
+  </g>
+  <g fill="#ffa8cb" opacity=".9">
+    <circle cx="139" cy="75" r="4"/><circle cx="344" cy="88" r="3"/>
+    <circle cx="117" cy="190" r="3"/><circle cx="345" cy="213" r="4"/>
+  </g>
+  <g class="rocket">
+    <path class="flame" d="m239 179-18 43 20-12 20 12-17-43Z" fill="#ff6f56"/>
+    <path d="M240 67c-38 38-41 87-27 116h54c14-29 11-78-27-116Z" fill="url(#rocket)" stroke="#fff0d4" stroke-width="3"/>
+    <path d="m212 147-25 24 27 3M268 147l25 24-27 3" fill="#ff83a1" stroke="#ffc3bb" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="240" cy="128" r="14" fill="#714578" stroke="#fff4d8" stroke-width="4"/>
+    <path d="M230 183h20" stroke="#bd6680" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M165 231c23-12 39-12 57 0M315 231c-23-12-39-12-57 0" fill="none" stroke="#ffd5aa" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -58,6 +58,9 @@ const mcqElements = {
   summaryCorrect: document.getElementById("summary-correct"),
   summaryIncorrect: document.getElementById("summary-incorrect"),
   summaryScore: document.getElementById("summary-score"),
+  celebrationImage: document.getElementById("score-celebration-image"),
+  celebrationHeading: document.getElementById("score-celebration-heading"),
+  celebrationMessage: document.getElementById("score-celebration-message"),
   incorrectReview: document.getElementById("incorrect-review"),
   incorrectList: document.getElementById("incorrect-list"),
   restartSummary: document.getElementById("restart-summary"),
@@ -617,7 +620,7 @@ function renderQuestion() {
       : "Choose one answer";
   mcqElements.options.append(legend);
   const optionOrder = mcqState.optionOrder.get(question.id) || question.options;
-  optionOrder.forEach((option) => {
+  optionOrder.forEach((option, index) => {
     const label = document.createElement("label");
     label.className = "mcq-option";
     if (answerResult && correctOptionIds.has(option.id)) {
@@ -639,6 +642,7 @@ function renderQuestion() {
     input.value = option.id;
     input.checked = selectedOptionIds.includes(option.id);
     input.disabled = Boolean(answerResult);
+    input.className = "mcq-visually-hidden";
     input.addEventListener("change", () => {
       if (question.type === "multi_select") {
         const updatedSelection = new Set(getSelectedOptionIds(question));
@@ -662,9 +666,14 @@ function renderQuestion() {
           );
         });
     });
+    const letter = document.createElement("span");
+    letter.className = "mcq-option-letter";
+    letter.setAttribute("aria-hidden", "true");
+    letter.textContent = String.fromCharCode(65 + index);
     const text = document.createElement("span");
+    text.className = "mcq-option-text";
     text.textContent = option.text;
-    label.append(input, text);
+    label.append(input, letter, text);
     if (input.checked && !answerResult) {
       label.classList.add("is-selected");
     }
@@ -718,6 +727,34 @@ function showSummary() {
       !mcqState.results.get(question.id).correct,
   );
   const percentage = total ? Math.round((correct / total) * 100) : 0;
+  const celebration =
+    percentage >= 90
+      ? {
+          image: "mcq-congrats-excellent.svg",
+          tier: "excellent",
+          heading: "Outstanding!",
+          message: "An excellent score—your hard work is paying off.",
+        }
+      : percentage >= 70
+        ? {
+            image: "mcq-congrats-great.svg",
+            tier: "great",
+            heading: "Great work!",
+            message: "You’ve built a strong understanding. Keep it up!",
+          }
+        : percentage >= 50
+          ? {
+              image: "mcq-congrats-progress.svg",
+              tier: "progress",
+              heading: "Good progress!",
+              message: "You’re on your way. Review a few answers and try again.",
+            }
+          : {
+              image: "mcq-congrats-keep-going.svg",
+              tier: "keep-going",
+              heading: "Keep going!",
+              message: "Every attempt helps you learn. Review and give it another try!",
+            };
 
   setElementText(mcqElements.summaryAttempted, `${attempted} / ${total}`);
   setElementText(mcqElements.summaryCorrect, String(correct));
@@ -726,6 +763,10 @@ function showSummary() {
     String(incorrectQuestions.length),
   );
   setElementText(mcqElements.summaryScore, `${percentage}%`);
+  mcqElements.celebrationImage.src = `assets/images/${celebration.image}`;
+  mcqElements.celebrationImage.dataset.tier = celebration.tier;
+  setElementText(mcqElements.celebrationHeading, celebration.heading);
+  setElementText(mcqElements.celebrationMessage, celebration.message);
   mcqElements.incorrectList.replaceChildren();
   incorrectQuestions.forEach((question) => {
     const reviewButton = document.createElement("button");

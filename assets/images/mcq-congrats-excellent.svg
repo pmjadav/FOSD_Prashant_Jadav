@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#231347"/>
+      <stop offset="1" stop-color="#6b2e75"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#fff3a6"/>
+      <stop offset=".48" stop-color="#ffc849"/>
+      <stop offset="1" stop-color="#e98b27"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffe990" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#ffe990" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-.5" y="-.5" width="2" height="2">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5"/>
+      <feOffset dy="5"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .spark { transform-box: fill-box; transform-origin: center; animation: sparkle 1.5s ease-in-out infinite alternate; }
+      .float { animation: float 2.2s ease-in-out infinite; }
+      @keyframes sparkle { to { opacity: .35; transform: scale(.65) rotate(25deg); } }
+      @keyframes float { 50% { transform: translateY(-5px); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="480" height="260" rx="26" fill="url(#bg)"/>
+  <circle cx="240" cy="127" r="118" fill="url(#glow)"/>
+  <path d="M37 67 44 82 60 85 48 96 51 112 37 104 23 112 26 96 14 85 30 82Z" fill="#ffe990" class="spark"/>
+  <path d="m423 43 5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2Z" fill="#ffb5eb" class="spark"/>
+  <path d="m400 194 4 9 10 2-7 7 2 10-9-5-9 5 2-10-7-7 10-2Z" fill="#ffe990" class="spark"/>
+  <g fill="#ff8ed1">
+    <circle cx="91" cy="48" r="4"/><circle cx="378" cy="82" r="3"/>
+    <circle cx="88" cy="190" r="3"/><circle cx="360" cy="220" r="4"/>
+  </g>
+  <g class="float" filter="url(#shadow)">
+    <path d="M177 73h126v25c0 47-27 79-63 79s-63-32-63-79Z" fill="url(#gold)" stroke="#fff0a1" stroke-width="3"/>
+    <path d="M177 88h-26v17c0 29 18 45 45 44M303 88h26v17c0 29-18 45-45 44" fill="none" stroke="#ffd65d" stroke-width="13" stroke-linecap="round"/>
+    <path d="M229 174h22v27h-22zM203 202h74v15h-74z" rx="6" fill="url(#gold)"/>
+    <path d="m240 91 8 17 19 3-14 13 3 19-16-9-16 9 3-19-14-13 19-3Z" fill="#fff9d6"/>
+  </g>
+  <path d="M121 233c26-20 41-20 58 0M359 233c-26-20-41-20-58 0" fill="none" stroke="#f3b4e8" stroke-width="5" stroke-linecap="round"/>
+</svg>
